@@ -34,6 +34,9 @@ h1{margin:0;font-size:20px;font-weight:700}
 .cp{margin-top:8px;font:inherit;font-weight:600;font-size:15px;padding:8px 12px;border-radius:10px;border:1px solid var(--gr);background:transparent;color:var(--gr);cursor:pointer}
 .row small{display:block;color:var(--mu);font-size:13px}
 .tot{border-top:2px solid var(--gr);margin-top:4px;padding-top:8px;border-bottom:0}
+.ph{margin:14px 0 4px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}
+.ph + .card,.ph + .note{margin-top:0}
+.ph + .card{border-top:0;padding-top:0}
 #chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--bd);background:var(--sf)}
 .chip{flex:none;font:inherit;font-size:15px;padding:7px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer}
 .chip:focus-visible,.cp:focus-visible,#go:focus-visible,#in:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
@@ -50,11 +53,11 @@ h1{margin:0;font-size:20px;font-weight:700}
 <script>
 // PRECIOS: [USD público, MXN, MXN con seguro]. ATV: [sencilla, doble]. RZR: [1-2 pax, 3-4 pax, 5-6 pax].
 const R=[
-{id:'monkey',n:'Monkey',h:3,re:/monkey|mono|mokney/,atv:[[125,2250,2610],[160,2880,3240]],rzr:[[245,4410,4950],[310,5580,6120],[370,6660,7200]]},
-{id:'pueblos',n:'2 Pueblos',h:4,re:/pueblos/,atv:[[145,2610,2970],[175,3150,3510]],rzr:[[270,4860,5400],[335,6030,6570],[395,7110,7650]]},
-{id:'club',n:'Club en la Montaña',h:4,re:/club|montana/,atv:[[165,2970,3330],[200,3600,3960]],rzr:[[335,6030,6570],[370,6660,7200],[395,7110,7650]]},
-{id:'zip',n:'Combo Zip Line',h:4,re:/zip/,rzr:[[365,6570,7110],[480,8640,9180],[600,10800,11340]]},
-{id:'snorkel',n:'Combo Snorkel',h:4,re:/snorkel/,rzr:[[365,6570,7110],[445,8010,8550],[555,9990,10530]]}];
+{id:'monkey',n:'Monkey',h:3,re:/monkey|mono|mokney/,atv:[[125,2375,2755],[160,3040,3420]],rzr:[[245,4655,5225],[310,5890,6460],[370,7030,7600]]},
+{id:'pueblos',n:'Pueblos',h:4,re:/pueblos/,atv:[[145,2755,3135],[175,3325,3705]],rzr:[[270,5130,5700],[335,6365,6935],[395,7505,8075]]},
+{id:'club',n:'Club en la Montaña',h:4,re:/club|montana/,atv:[[165,3135,3515],[200,3800,4180]],rzr:[[335,6365,6935],[370,7030,7600],[395,7505,8075]]},
+{id:'zip',n:'Combo Zip Line',h:4,re:/zip/,rzr:[[365,6935,7505],[480,9120,9690],[600,11400,11970]]},
+{id:'snorkel',n:'Combo Snorkel',h:4,re:/snorkel/,rzr:[[365,6935,7505],[445,8455,9025],[555,10545,11115]]}];
 const TL=['1-2','3-4','5-6'];
 const W={un:1,una:1,uno:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10};
 let ctx={route:null,veh:null,pax:null};
@@ -129,7 +132,8 @@ function answer(){
 
 function cp(i,b){
   const t=copies[i];
-  const done=()=>{b.textContent='¡Copiado!';setTimeout(()=>{b.textContent='Copiar para el cliente'},1500)};
+  const label=b.dataset.l||b.textContent;b.dataset.l=label;
+  const done=()=>{b.textContent='¡Copiado!';setTimeout(()=>{b.textContent=label},1500)};
   function fb(){try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done();}catch(e){b.textContent='No se pudo copiar';}}
   try{navigator.clipboard.writeText(t).then(done,fb);}catch(e){fb();}
 }
@@ -186,7 +190,7 @@ function tryCombo(t){
 function send(t){
   t=t.trim();if(!t)return;
   bubble('me',esc(t));
-  if(/^(reiniciar|nueva|borrar)/.test(norm(t))){ctx={route:null,veh:null,pax:null};upd();bubble('bot','Listo, empezamos de nuevo.');return;}
+  if(/^(reiniciar|nueva|borrar)/.test(norm(t))){ctx={route:null,veh:null,pax:null};last=null;upd();bubble('bot','Listo, empezamos de nuevo.');return;}
   if(tryCombo(t))return;
   const p=parse(t);
   if(!Object.keys(p).length){bubble('bot','No entendí. Prueba con algo como <b>2 personas ATV Monkey</b> o <b>4 RZR Snorkel</b>.');return;}
@@ -205,7 +209,7 @@ chip('Reiniciar');
 $('go').onclick=()=>{send($('in').value);$('in').value='';};
 $('in').addEventListener('keydown',e=>{if(e.key==='Enter'){send($('in').value);$('in').value='';}});
 upd();
-bubble('bot','Hola. Escribe lo que necesitas, por ejemplo <b>2 personas ATV Monkey</b>. Para combinar vehículos escribe, por ejemplo, <b>Pueblos 4 atv dobles, 3 atv sencillas y 1 rzr de 4 personas</b>. Si no indicas ruta o vehículo, te muestro todas las opciones.');
+bubble('bot','Hola. Escribe lo que necesitas, por ejemplo <b>2 personas ATV Monkey</b>. Para combinar vehículos escribe, por ejemplo, <b>1 ATV doble y 1 RZR para 3 personas en Pueblos</b>. Primero cotizo exactamente eso, con total, y después un plan B si hay otra forma de cubrir al mismo grupo.');
 </script>
 </body>
 </html>
