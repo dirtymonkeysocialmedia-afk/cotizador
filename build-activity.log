@@ -1,0 +1,24 @@
+--- Craft Anything 0.6.1: a run started 2026-11-17 22:28:34 UTC ---
+22:28:34 ERROR Claude Code isn't signed in on this computer. Sign in to Claude Code: open a terminal and run `claude auth login` (or start `claude` and type /login), then try again.
+--- Craft Anything 0.6.1: a run started 2026-11-17 22:29:43 UTC ---
+22:29:43 ERROR Claude Code isn't signed in on this computer. Sign in to Claude Code: open a terminal and run `claude auth login` (or start `claude` and type /login), then try again.
+--- Craft Anything 0.6.1: a run started 2026-11-18 17:26:47 UTC ---
+17:26:47 stage Getting the builder ready…
+17:26:48 stage Building the first version…
+17:26:48 note  Reading the investigation so far…
+17:26:49 ERROR Gemini (Google AI Studio): Gemini answered 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+17:26:49 ERROR The service is having trouble. Try again soon, or use another backend.
+17:26:49 note  The builder's turn ended (0 tokens in, 0 out)
+17:26:49 stage The builder stopped (Gemini (Google AI Studio): Gemini answered 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later). Picking up where it left off…
+17:29:21 ERROR Gemini (Google AI Studio): Gemini answered 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+17:29:21 ERROR The service is having trouble. Try again soon, or use another backend.
+17:29:21 note  The builder's turn ended (0 tokens in, 0 out)
+17:29:21 stage The builder stopped (Gemini (Google AI Studio): Gemini answered 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later). Picking up where it left off…
+17:30:28 ERROR Gemini (Google AI Studio): Gemini answered 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+17:30:28 ERROR The service is having trouble. Try again soon, or use another backend.
+17:30:28 note  The builder's turn ended (0 tokens in, 0 out)
+17:30:28 stage The builder stopped (Gemini (Google AI Studio): Gemini answered 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later). Picking up where it left off…
+17:32:01 ERROR Gemini (Google AI Studio): Gemini answered 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+17:32:01 ERROR The service is having trouble. Try again soon, or use another backend.
+17:32:01 note  The builder's turn ended (0 tokens in, 0 out)
+17:32:01 ERROR Gemini (Google AI Studio): Gemini answered 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later. The service is having trouble. Try again soon, or use another backend.

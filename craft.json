@@ -1,0 +1,27 @@
+{
+  "version": 5,
+  "name": "cotizador",
+  "request": "ayudarme a revisarlo y darme tus puntos de area de oportunidad, si tienes preguntas puedes preguntarme",
+  "target": {
+    "kind": "none"
+  },
+  "stack": "Plain HTML and CSS",
+  "status": "needs_you",
+  "note": "Gemini (Google AI Studio): Gemini answered 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later. The service is having trouble. Try again soon, or use another backend.",
+  "created_ms": 1794954512658,
+  "updated_ms": 1795023121393,
+  "checks": [],
+  "agent_session": null,
+  "capture_deep": false,
+  "allowed_actions": [],
+  "last_reply": "",
+  "asset_budget_usd": 5.0,
+  "generate_assets": false,
+  "app_in_root": true,
+  "start_files": [
+    ".cursor",
+    ".git",
+    "Cotizador de tours.html",
+    "index.html"
+  ]
+}
