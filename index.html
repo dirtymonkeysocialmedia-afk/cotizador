@@ -135,13 +135,9 @@ function answer(){
   bubble('bot',html);
 }
 
-function copyBtns(i){
-  return '<div class="acts"><button class="cp" type="button" onclick="cp('+i+',this,\'full\')">Copiar desglose</button><button class="cp fill" type="button" onclick="cp('+i+',this,\'net\')">Copiar con seguro</button></div>';
-}
-function cp(i,b,k){
-  const t=copies[i][k||'net'];
-  const label=b.dataset.l||b.textContent;b.dataset.l=label;
-  const done=()=>{b.textContent='¡Copiado!';setTimeout(()=>{b.textContent=label},1500)};
+function cp(i,b){
+  const t=copies[i];
+  const done=()=>{b.textContent='¡Copiado!';setTimeout(()=>{b.textContent='Copiar para el cliente'},1500)};
   function fb(){try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done();}catch(e){b.textContent='No se pudo copiar';}}
   try{navigator.clipboard.writeText(t).then(done,fb);}catch(e){fb();}
 }
